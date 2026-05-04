@@ -19,7 +19,6 @@ def _calls_from_metadata(metadata):
 def build_store(docs):
     print('Trying to create embeddings...')
     embeddings = OllamaEmbeddings(model="qwen2.5-coder:1.5b")
-    print('Embeddings: ', embeddings)
     documents = [
         Document(
             page_content=doc["content"],

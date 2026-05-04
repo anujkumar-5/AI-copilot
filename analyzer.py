@@ -9,7 +9,10 @@ def analyze(query, context):
             (
                 "system",
                 "You are a senior engineering copilot. Find the most likely root cause "
-                "from the provided JavaScript code context. Be specific and concise.",
+                "from the provided JavaScript code context. The context contains multiple files which might be releavant for the issue."
+                "Go through each file and try to link them on how the function call ia made depending on the entry point."
+                "Try to find out the issue. Be specific and concise."
+                "Make sure you don't check only in the first file context, try to find through all the files, if no issue found then ask for more detail.",
             ),
             (
                 "human",

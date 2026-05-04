@@ -35,11 +35,12 @@ def build_graph(store):
     graph = StateGraph(CopilotState)
 
     def retrieve_node(state):
-        print(state['query'])
         docs = retrieve_with_expansion(store, state["query"])
+        # print('Formatted context for this query: ', _format_context(docs), "\n\n")
         return {"docs": docs, "context": _format_context(docs)}
 
     def analyze_node(state):
+        # print('State.context in analyze_node ', state, state.get("context"))
         return {"analysis": analyze(state["query"], state["context"])}
 
     def fix_node(state):
@@ -53,10 +54,5 @@ def build_graph(store):
     graph.add_edge("retrieve", "analyze")
     graph.add_edge("analyze", "fix")
     graph.add_edge("fix", END)
-
-    # app = graph.compile()
-    # graph_info = app.get_graph()
-    # print("Nodes:", graph_info.nodes)
-    # print("Edges:", graph_info.edges)
 
     return graph.compile()
